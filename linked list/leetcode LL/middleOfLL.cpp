@@ -2,72 +2,56 @@
 #include <iostream>
 using namespace std;
 
-class Node
-{
+// Node structure
+class Node {
 public:
     int data;
-    Node *next;
+    Node* next;
 
-    Node()
-    {
-        this->data = 0;
+    Node(int val) {
+        data = val;
         next = NULL;
-    }
-
-    Node(int data)
-    {
-        this->data = data;
-        this->next = NULL;
-    }
-
-    Node(int data, Node* next)
-    {
-        this->data = data;
-        this->next = next;
     }
 };
 
-// Function to find middle of linked list
-Node* findMiddle(Node* head)
-{
-    Node* slow = head;
-    Node* fast = head;
+class Solution {
+public:
 
-    while (fast != NULL && fast->next != NULL)
-    {
-        slow = slow->next;
-        fast = fast->next->next;
+    Node* middleNode(Node* head) {
+
+        Node* slow = head;
+        Node* fast = head;
+
+        while (fast != NULL && fast->next != NULL) {
+
+            slow = slow->next;
+            fast = fast->next->next;
+        }
+
+        return slow;
     }
-
-    return slow;
-}
-
-// Print linked list
-void printList(Node* head)
-{
-    while (head != NULL)
-    {
-        cout << head->data << " ";
-        head = head->next;
-    }
-    cout << endl;
-}
+};
 
 // Main function
-int main()
-{
-    Node* head = new Node(10);
-    head->next = new Node(20);
-    head->next->next = new Node(30);
-    head->next->next->next = new Node(40);
-    head->next->next->next->next = new Node(50);
+int main() {
 
-    cout << "Linked List: ";
-    printList(head);
+    Node* head = new Node(1);
+    head->next = new Node(2);
+    head->next->next = new Node(3);
+    head->next->next->next = new Node(4);
+    head->next->next->next->next = new Node(5);
 
-    Node* middle = findMiddle(head);
+    Solution obj;
 
-    cout << "Middle Element: " << middle->data << endl;
+    Node* ans = obj.middleNode(head);
+
+    cout << "Middle Linked List: ";
+
+    while (ans != NULL) {
+        cout << ans->data << " ";
+        ans = ans->next;
+    }
 
     return 0;
 }
+
