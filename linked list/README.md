@@ -1,50 +1,55 @@
+# 🔗 Linked List – Complete DSA Notes & Practice
 
-# Linked List – DSA Notes (C++)
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C++-blue?style=for-the-badge&logo=cplusplus" />
+  <img src="https://img.shields.io/badge/Platform-LeetCode-orange?style=for-the-badge&logo=leetcode" />
+  <img src="https://img.shields.io/badge/DSA-Striver%20A2Z-green?style=for-the-badge" />
+</p>
 
-## 1. Introduction
+<p align="center">
+  <b>Master Linked Lists | Learn Patterns | Crack Coding Interviews 🚀</b>
+</p>
 
-A Linked List is a linear data structure in which elements are stored in nodes.
+---
+
+## 📌 Table of Contents
+
+- [Introduction](#-introduction)
+- [Types of Linked List](#-types-of-linked-list)
+- [Node Structure](#-node-structure)
+- [Time Complexity](#-time-complexity)
+- [Basic Operations](#-basic-operations)
+- [Important Patterns](#-important-patterns)
+- [LeetCode Problems](#-leetcode-practice)
+- [Revision Checklist](#-revision-checklist)
+
+---
+
+## 📖 Introduction
+
+A **Linked List** is a linear data structure where elements are stored in nodes.
 
 Each node contains:
-- Data (value)
-- Pointer to the next node
 
-Unlike arrays, linked list elements are not stored in contiguous memory locations.
+- **Data:** Stores the value.
+- **Pointer:** Stores the address of the next node.
 
-## 2. Types of Linked List
+Unlike arrays, linked list nodes are not stored in contiguous memory locations.
 
-1. Singly Linked List
-2. Doubly Linked List
-3. Circular Linked List
-4. Circular Doubly Linked List
+### Visual Representation
 
-## 3. Structure of a Node
-
-```cpp
-struct ListNode {
-    int val;
-    ListNode* next;
-
-    ListNode() : val(0), next(nullptr) {}
-
-    ListNode(int x) : val(x), next(nullptr) {}
-
-    ListNode(int x, ListNode* next)
-        : val(x), next(next) {}
-};
+```text
+HEAD
+ |
+ v
+[10 | •] -> [20 | •] -> [30 | NULL]
 ```
 
-## 4. Important Terminology
+---
 
-- Head: First node of linked list.
-- Tail: Last node of linked list.
-- Next: Pointer to the next node.
-- NULL / nullptr: Indicates the end of a linked list.
-- Traversal: Visiting each node one by one.
+## 🔥 Types of Linked List
 
-## 5. Types of Linked List
-
-### A. Singly Linked List
+### 1. Singly Linked List
 
 Each node points to the next node.
 
@@ -52,39 +57,68 @@ Each node points to the next node.
 10 -> 20 -> 30 -> NULL
 ```
 
-### B. Doubly Linked List
+### 2. Doubly Linked List
 
-Each node contains pointers to both previous and next nodes.
+Each node contains previous and next pointers.
 
 ```text
 NULL <- 10 <-> 20 <-> 30 -> NULL
 ```
 
-### C. Circular Linked List
+### 3. Circular Linked List
 
 The last node points back to the first node.
 
 ```text
-10 -> 20 -> 30
-^           |
-|___________|
+       ┌────────────────┐
+       ↓                |
+10 -> 20 -> 30 ---------┘
 ```
 
-## 6. Time Complexity
+### 4. Circular Doubly Linked List
 
-| Operation | Time Complexity |
-|-----------|-----------------|
+Each node has previous and next pointers, and the first and last nodes are connected.
+
+---
+
+## 💻 Node Structure (C++)
+
+```cpp
+struct ListNode {
+    int val;
+    ListNode* next;
+
+    // Default constructor
+    ListNode() : val(0), next(nullptr) {}
+
+    // Constructor with value
+    ListNode(int x) : val(x), next(nullptr) {}
+
+    // Constructor with value and next pointer
+    ListNode(int x, ListNode* next)
+        : val(x), next(next) {}
+};
+```
+
+---
+
+## ⏱️ Time Complexity
+
+| Operation | Complexity |
+|:---|:---:|
 | Access | O(N) |
 | Search | O(N) |
 | Insertion at Head | O(1) |
-| Insertion at Tail | O(N)* |
+| Insertion at Tail | O(N) |
 | Deletion at Head | O(1) |
 | Deletion at Tail | O(N) |
 | Traversal | O(N) |
 
-*Insertion at tail is O(1) if a tail pointer is maintained.
+*Note: Insertion at tail can be O(1) if a tail pointer is maintained.*
 
-## 7. Basic Linked List Operations
+---
+
+## ⚙️ Basic Operations
 
 ### 1. Traversal
 
@@ -97,17 +131,19 @@ void printList(ListNode* head) {
 }
 ```
 
-### 2. Insertion at Beginning
+### 2. Insertion at Head
 
 ```cpp
 ListNode* insertAtHead(ListNode* head, int val) {
     ListNode* newNode = new ListNode(val);
+
     newNode->next = head;
+
     return newNode;
 }
 ```
 
-### 3. Insertion at End
+### 3. Insertion at Tail
 
 ```cpp
 ListNode* insertAtTail(ListNode* head, int val) {
@@ -123,11 +159,12 @@ ListNode* insertAtTail(ListNode* head, int val) {
     }
 
     temp->next = newNode;
+
     return head;
 }
 ```
 
-### 4. Deletion at Beginning
+### 4. Deletion at Head
 
 ```cpp
 ListNode* deleteHead(ListNode* head) {
@@ -135,124 +172,48 @@ ListNode* deleteHead(ListNode* head) {
         return NULL;
 
     ListNode* temp = head;
+
     head = head->next;
 
     delete temp;
+
     return head;
 }
 ```
 
-## 8. Important C++ Concepts
+---
 
-### Pointer Declaration
+## 🧠 Important Patterns
 
-```cpp
-ListNode* temp = head;
-```
-
-Creates a pointer that points to the head node.
-
-### Moving to Next Node
-
-```cpp
-temp = temp->next;
-```
-
-Moves the pointer to the next node.
-
-### Accessing Node Value
-
-```cpp
-temp->val;
-```
-
-Accesses the value stored in the current node.
-
-### Checking NULL
-
-```cpp
-if (head == NULL)
-```
-
-Checks whether the linked list is empty.
-
-### Connecting Nodes
-
-```cpp
-temp->next = newNode;
-```
-
-Connects the current node to another node.
-
-## 9. Important LeetCode Problems
-
-### Easy
-
-- [206. Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/)
-- [21. Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/)
-- [141. Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/)
-- [876. Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/)
-- [83. Remove Duplicates from Sorted List](https://leetcode.com/problems/remove-duplicates-from-sorted-list/)
-- [203. Remove Linked List Elements](https://leetcode.com/problems/remove-linked-list-elements/)
-
-### Medium
-
-- [19. Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/)
-- [2. Add Two Numbers](https://leetcode.com/problems/add-two-numbers/)
-- [24. Swap Nodes in Pairs](https://leetcode.com/problems/swap-nodes-in-pairs/)
-- [142. Linked List Cycle II](https://leetcode.com/problems/linked-list-cycle-ii/)
-- [143. Reorder List](https://leetcode.com/problems/reorder-list/)
-- [148. Sort List](https://leetcode.com/problems/sort-list/)
-- [61. Rotate List](https://leetcode.com/problems/rotate-list/)
-
-### Hard
-
-- [25. Reverse Nodes in K-Group](https://leetcode.com/problems/reverse-nodes-in-k-group/)
-- [23. Merge K Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
-- [138. Copy List with Random Pointer](https://leetcode.com/problems/copy-list-with-random-pointer/)
-
-## 10. Important Patterns
-
-1. Slow and Fast Pointer
-2. Reversing Linked List
-3. Dummy Node Technique
-4. Two Pointer Technique
-5. Merge Two Sorted Lists
-6. Cycle Detection (Floyd's Algorithm)
-7. Finding Middle Node
-8. Recursion
-9. In-place Pointer Manipulation
-
-## 11. Important Interview Tips
-
-- Always check whether the head is NULL.
-- Handle single-node linked lists.
-- Be careful while changing pointers.
-- Save the next pointer before disconnecting a node.
-- Understand the difference between `temp`, `head`, and `next`.
-- Practice pointer manipulation without creating extra nodes.
-- Draw linked lists while solving pointer-based problems.
-
-## 12. Revision Checklist
-
-- [ ] Understand linked list structure.
-- [ ] Understand all types of linked lists.
-- [ ] Learn insertion and deletion.
-- [ ] Practice traversal.
-- [ ] Reverse a linked list.
-- [ ] Find the middle node.
-- [ ] Detect a cycle.
-- [ ] Merge two sorted lists.
-- [ ] Solve easy problems.
-- [ ] Solve medium problems.
-- [ ] Practice hard problems.
+| Pattern | Purpose |
+|:---|:---|
+| Two Pointers | Traverse using two pointers |
+| Slow & Fast Pointers | Find middle and detect cycles |
+| Reversal | Reverse linked list |
+| Dummy Node | Simplify insertion and deletion |
+| Recursion | Solve linked list problems recursively |
+| In-place Manipulation | Rearrange nodes without extra list |
 
 ---
 
-**Goal:** Master Linked Lists for DSA interviews and product-based company placements.
+## 🏆 LeetCode Practice
 
-**Language:** C++
+### 🟢 Easy Problems
 
-**Practice Platform:** LeetCode
+| # | Problem | Practice |
+|:---:|:---|:---:|
+| 1 | Reverse Linked List (206) | [Solve](https://leetcode.com/problems/reverse-linked-list/) |
+| 2 | Merge Two Sorted Lists (21) | [Solve](https://leetcode.com/problems/merge-two-sorted-lists/) |
+| 3 | Linked List Cycle (141) | [Solve](https://leetcode.com/problems/linked-list-cycle/) |
+| 4 | Middle of the Linked List (876) | [Solve](https://leetcode.com/problems/middle-of-the-linked-list/) |
+| 5 | Remove Duplicates (83) | [Solve](https://leetcode.com/problems/remove-duplicates-from-sorted-list/) |
+| 6 | Remove Linked List Elements (203) | [Solve](https://leetcode.com/problems/remove-linked-list-elements/) |
 
-**DSA Roadmap:** Striver A2Z
+### 🟡 Medium Problems
+
+| # | Problem | Practice |
+|:---:|:---|:---:|
+| 1 | Remove Nth Node From End (19) | [Solve](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) |
+| 2 | Add Two Numbers (2) | [Solve](https://leetcode.com/problems/add-two-numbers/) |
+| 3 | Swap Nodes in Pairs (24) | [Solve](https://leetcode.com/problems/swap-nodes-in-pairs/) |
+| 
