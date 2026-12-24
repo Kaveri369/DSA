@@ -15,7 +15,7 @@ bool lemonadeChange(vector<int>& bills) {
 
         // Customer gives $10
         else if (bills[i] == 10) {
-
+// if there is five 
             if (five) {
                 five--;
                 ten++;
